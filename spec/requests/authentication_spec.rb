@@ -19,14 +19,25 @@ RSpec.describe 'POST /login' do
   context 'when params are correct' do
     before { post url, params: params }
     let(:auth_token) { response.headers['Authorization'] }
-    let(:claims) { JWT.decode(auth_token, nil, false) }
 
     it 'returns 200' do
       expect(response).to have_http_status(200)
     end
 
     it 'returns JWT in authorization header' do
-      expect(:auth_token).to be_present
+      expect(auth_token).to match(/\ABearer \S+\z/)
+    end
+
+    it 'accepts the issued token until logout and then rejects it' do
+      headers = { 'Authorization' => auth_token, 'Accept' => 'application/json' }
+      get '/posts', headers: headers
+      expect(response).to have_http_status(:ok)
+
+      delete '/logout', headers: headers
+      expect(response).to have_http_status(:no_content)
+
+      get '/posts', headers: headers
+      expect(response).to have_http_status(:unauthorized)
     end
   end
 

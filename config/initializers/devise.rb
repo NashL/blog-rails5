@@ -8,7 +8,6 @@ Devise.setup do |config|
   # confirmation, reset password and unlock tokens in the database.
   # Devise will use the `secret_key_base` as its `secret_key`
   # by default. You can change it below and use your own secret key.
-  # config.secret_key = 'afc0640c659026b074aaaed9bab88be36613c076204a28d88ca0a7e89f63a3e049c1bb2fe5f3b1c13c1edb9dc066a1324fe4bd5d136cd1b8be02e1ec83c4b700'
   
   # ==> Controller configuration
   # Configure the parent class to the devise controllers.
@@ -283,7 +282,7 @@ Devise.setup do |config|
   #
   # JWT Configuration
   config.jwt do |jwt|
-    jwt.secret = ENV['DEVISE_JWT_SECRET_KEY']
+    jwt.secret = ENV.fetch('DEVISE_JWT_SECRET_KEY')
     jwt.dispatch_requests = [
       ['POST', %r{^/login$}]
     ]

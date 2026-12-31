@@ -47,6 +47,12 @@ RSpec.describe 'Comments API' do
       end
     end
 
+    it 'does not return a comment belonging to another post' do
+      other_post = create(:post)
+      get "/posts/#{other_post.id}/comments/#{comment_id}", headers: valid_auth_headers
+      expect(response).to have_http_status(:not_found)
+    end
+
     context 'when post comment does not exists' do
       let(:comment_id) { 0 }
 

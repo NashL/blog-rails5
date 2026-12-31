@@ -31,7 +31,7 @@ The controller creates the comment through `@post.comments` and returns the reco
 
 ## Local setup and tests
 
-The [lockfile](Gemfile.lock) records Ruby 2.5.0, Rails 5.2.0 and Bundler 1.16.3. Check the PostgreSQL settings in [database.yml](config/database.yml) and set `DEVISE_JWT_SECRET_KEY` in your environment. Use fresh local databases. The [RSpec setup](spec/rails_helper.rb) truncates tables in the test database before the suite.
+The [lockfile](Gemfile.lock) records Ruby 2.7.8, Rails 5.2.8.1 and Bundler 2.4.22. These are legacy dependencies. Use an isolated development environment. Check the PostgreSQL settings in [database.yml](config/database.yml) (`PGHOST`, `PGUSER` and `PGPASSWORD`) and set `DEVISE_JWT_SECRET_KEY` in your environment. Use fresh local databases. The [RSpec setup](spec/rails_helper.rb) truncates tables in the test database before the suite.
 
 From the repository root, follow the dependency and database steps in [bin/setup](bin/setup), then run the specs.
 
@@ -41,4 +41,8 @@ bin/rails db:setup
 bundle exec rspec
 ```
 
-The [request specs](spec/requests) cover account endpoints and resource responses. The [model specs](spec/models) check validations and associations. Local setup and test results are unverified.
+The [request specs](spec/requests) cover account endpoints and resource responses. The [model specs](spec/models) check validations and associations. The [authentication examples](spec/requests/authentication_spec.rb) check that login issues a bearer token and that the API rejects it after logout.
+
+## Local commit checks
+
+With Python 3 available, run `git config --local core.hooksPath .githooks` in a fresh clone to enable the [pre-commit check](.githooks/pre-commit). It checks staged files for common credential patterns and local configuration without printing matches. Review staged changes as well, since pattern checks can miss secrets.

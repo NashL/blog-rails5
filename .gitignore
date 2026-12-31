@@ -22,4 +22,17 @@
 /config/master.key
 .idea/
 /public
+
+# Local configuration and private keys
 .env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.copy
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
